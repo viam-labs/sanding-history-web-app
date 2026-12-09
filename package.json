@@ -31,7 +31,7 @@
     "@threlte/core": "^8.6.1",
     "@threlte/extras": "^9.22.1",
     "@viamrobotics/prime-core": "0.1.23",
-    "@viamrobotics/sdk": "^0.79.2",
+    "@viamrobotics/sdk": "^0.80.0",
     "@viamrobotics/svelte-sdk": "^1.5.5",
     "@viamrobotics/tweakpane-config": "^0.2.5",
     "@viamrobotics/visualization": "3.3.0",
