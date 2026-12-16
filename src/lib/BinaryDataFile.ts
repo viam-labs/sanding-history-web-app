@@ -31,6 +31,10 @@ export class BinaryDataFile {
     return this._binaryData.metadata?.fileName || ''
   }
 
+  get sizeBytes(): number {
+    return Number(this._binaryData.metadata?.fileSizeBytes ?? 0)
+  }
+
   get timeRequested(): Date | undefined {
     return this._binaryData.metadata?.timeRequested?.toDate()
   }

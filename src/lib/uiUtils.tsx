@@ -33,3 +33,21 @@ export const constructStepLogUrl = (
 
   return `https://app.viam.com/machine/${machineId}/logs?start=${startParam}&end=${endParam}&org=${organizationId}`
 }
+
+const BYTE_UNITS = ['byte', 'kilobyte', 'megabyte', 'gigabyte'] as const
+
+/**
+ * Formats a byte count with decimal (1000-based) units, e.g. 52_000 → "52 kB".
+ */
+export const formatBytes = (bytes: number): string => {
+  const exponent = Math.min(
+    Math.floor(Math.log10(Math.max(bytes, 1)) / 3),
+    BYTE_UNITS.length - 1
+  )
+  return new Intl.NumberFormat(undefined, {
+    style: 'unit',
+    unit: BYTE_UNITS[exponent],
+    unitDisplay: 'short',
+    maximumFractionDigits: 1,
+  }).format(bytes / 1000 ** exponent)
+}
