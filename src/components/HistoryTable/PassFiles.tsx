@@ -1,20 +1,49 @@
 import React, { useMemo, useState, useEffect } from 'react'
 import * as VIAM from '@viamrobotics/sdk'
 import { useViamClients } from '../../lib/contexts/ViamClientContext'
-import { usePass } from '../../lib/contexts/PassContext'
 import { useSinglePass } from '../../lib/contexts/SinglePassContext.tsx'
 import Spinner from '../Spinner.tsx'
 import RenderIf from '../RenderIf.tsx'
+import { formatBytes } from '../../lib/uiUtils'
+import type { BinaryDataFile } from '../../lib/BinaryDataFile'
+import { categorizeFile, type FileCategory } from '../../lib/fileCategories'
+
+type SortKey = 'name' | 'size'
+type Sort = { key: SortKey; descending: boolean }
+
+const baseName = (file: BinaryDataFile) => file.fileName.split('/').pop() || ''
+
+const compareBy: Record<
+  SortKey,
+  (a: BinaryDataFile, b: BinaryDataFile) => number
+> = {
+  name: (a, b) =>
+    baseName(a).localeCompare(baseName(b), undefined, { numeric: true }),
+  size: (a, b) => a.sizeBytes - b.sizeBytes,
+}
+
+const defaultDescending: Record<SortKey, boolean> = { name: false, size: true }
 
 export const PassFiles: React.FC = () => {
   const { isFetchingPassFiles, arePassFilesLoaded, passFiles } = useSinglePass()
-  const { machineId, organizationId, viamClient } = useViamClients()
-  const { partId } = usePass()
+  const { viamClient } = useViamClients()
 
   const [isExpanded, setIsExpanded] = useState<boolean>(false)
   const [fileSearchInput, setFileSearchInput] = useState<string>('')
   const [debouncedFileSearchInput, setDebouncedFileSearchInput] =
     useState<string>('')
+  const [sort, setSort] = useState<Sort | null>(null)
+  const [category, setCategory] = useState<FileCategory | null>(null)
+
+  const toggleSort = (key: SortKey) =>
+    setSort((current) =>
+      current?.key === key
+        ? { key, descending: !current.descending }
+        : { key, descending: defaultDescending[key] }
+    )
+
+  const sortArrow = (key: SortKey) =>
+    sort?.key === key ? (sort.descending ? ' ▼' : ' ▲') : ''
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -46,25 +75,42 @@ export const PassFiles: React.FC = () => {
     }
   }
 
+  const categorizedFiles = useMemo(
+    () =>
+      passFiles.map((file) => ({
+        file,
+        category: categorizeFile(file.fileName),
+      })),
+    [passFiles]
+  )
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<FileCategory, number>()
+    for (const { category } of categorizedFiles) {
+      counts.set(category, (counts.get(category) ?? 0) + 1)
+    }
+    return [...counts].sort(([, a], [, b]) => b - a)
+  }, [categorizedFiles])
+
   const filteredPassFiles = useMemo(() => {
     const searchTerm = debouncedFileSearchInput.toLowerCase()
-    if (!searchTerm) return passFiles
+    const matching = categorizedFiles
+      .filter(
+        (entry) =>
+          (!category || entry.category === category) &&
+          entry.file.fileName.toLowerCase().includes(searchTerm)
+      )
+      .map(({ file }) => file)
+    if (!sort) return matching
 
-    return passFiles.filter((file) => {
-      const fileName = file.fileName.split('/').pop()?.toLowerCase() || ''
-      const fullPath = file.fileName.toLowerCase() || ''
-      return fileName.includes(searchTerm) || fullPath.includes(searchTerm)
-    })
-  }, [passFiles, debouncedFileSearchInput])
+    const sign = sort.descending ? -1 : 1
+    return matching.sort((a, b) => sign * compareBy[sort.key](a, b))
+  }, [categorizedFiles, category, debouncedFileSearchInput, sort])
 
-  const filesCountDisplay = useMemo(() => {
-    const searchTerm = debouncedFileSearchInput.toLowerCase()
-    if (searchTerm) {
-      return `(showing ${filteredPassFiles.length} of ${passFiles.length})`
-    }
-
-    return `(${passFiles.length})`
-  }, [passFiles.length, filteredPassFiles.length, debouncedFileSearchInput])
+  const filesCountDisplay =
+    filteredPassFiles.length === passFiles.length
+      ? `(${passFiles.length})`
+      : `(showing ${filteredPassFiles.length} of ${passFiles.length})`
 
   if (isFetchingPassFiles && passFiles.length === 0) {
     return (
@@ -106,14 +152,55 @@ export const PassFiles: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               className="w-fit min-w-[250px] max-w-[400px] px-2.5 py-1.5 text-[13px] border border-gray-200 rounded box-border bg-white"
             />
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {categoryCounts.map(([label, count]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={category === label}
+                  onClick={() =>
+                    setCategory((current) => (current === label ? null : label))
+                  }
+                  className={`px-2 py-0.5 rounded-full border text-xs cursor-pointer whitespace-nowrap ${
+                    category === label
+                      ? 'bg-blue-500 border-blue-500 text-white'
+                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100'
+                  }`}
+                >
+                  {label} ({count})
+                </button>
+              ))}
+            </div>
           </div>
           <div className="flex flex-col gap-0 overflow-y-auto max-h-[33dvh] overflow-auto border-t border-gray-200 ml-2">
+            <div className="sticky top-0 z-10 flex items-center px-1.5 py-1 bg-gray-100 border-b border-gray-200 text-xs font-medium text-gray-600 min-w-[280px] select-none">
+              <div className="flex items-center gap-2 flex-1 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => toggleSort('name')}
+                  className="flex-1 text-left cursor-pointer hover:text-gray-900"
+                >
+                  Name{sortArrow('name')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleSort('size')}
+                  className="w-16 text-right cursor-pointer hover:text-gray-900 whitespace-nowrap"
+                >
+                  Size{sortArrow('size')}
+                </button>
+                <span className="w-20 text-right">Time</span>
+              </div>
+              <span aria-hidden className="invisible ml-3 px-2 text-xs">
+                Download
+              </span>
+            </div>
             {filteredPassFiles.map((file, fileIndex, filteredFiles) => {
-              const fileName = file.fileName.split('/').pop() || 'Unknown file'
+              const fileName = baseName(file) || 'Unknown file'
 
               return (
                 <div
-                  key={fileIndex}
+                  key={file.binaryDataId}
                   className={`flex items-center justify-between px-1.5 py-1 bg-gray-50 hover:bg-gray-100 text-[13px] min-w-[280px] box-border transition-colors duration-200 ${
                     fileIndex < filteredFiles.length - 1
                       ? 'border-b border-gray-200'
@@ -127,7 +214,10 @@ export const PassFiles: React.FC = () => {
                     >
                       {fileName}
                     </span>
-                    <span className="text-gray-400 text-xs whitespace-nowrap shrink-0">
+                    <span className="w-16 text-right text-gray-500 text-xs whitespace-nowrap shrink-0 tabular-nums">
+                      {formatBytes(file.sizeBytes)}
+                    </span>
+                    <span className="w-20 text-right text-gray-400 text-xs whitespace-nowrap shrink-0 tabular-nums">
                       {file.timeRequested?.toLocaleTimeString() || ''}
                     </span>
                   </div>
@@ -142,23 +232,10 @@ export const PassFiles: React.FC = () => {
                   >
                     Download
                   </a>
-                  <a
-                    href={
-                      `https://storage.cloud.google.com/viam-data-${organizationId}/` +
-                      `${organizationId}/${machineId}/${partId}/files/` +
-                      `${file.binaryDataId.split('/').pop()}` +
-                      `${file.fileName}.gz`
-                    }
-                    rel="noreferrer"
-                    target="_blank"
-                    className="ml-3 px-2 py-1.5 bg-blue-700 text-white rounded text-xs border-none no-underline hover:bg-blue-800"
-                  >
-                    Download from GCS
-                  </a>
                 </div>
               )
             })}
-            {filteredPassFiles.length === 0 && fileSearchInput && (
+            {filteredPassFiles.length === 0 && (
               <div className="p-3 text-gray-500 text-[13px]">
                 No files match &ldquo;{fileSearchInput}&rdquo;
               </div>
