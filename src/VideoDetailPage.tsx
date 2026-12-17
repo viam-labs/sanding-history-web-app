@@ -56,34 +56,34 @@ function VideoDetailPage() {
   useEffect(setVideoStartingLocation, [videoStartingLocation])
 
   return (
-    <div className="p-5 w-full h-full">
-      <Link to="/" className="text-blue-500">
+    <div className="p-5 w-full h-full flex flex-col gap-2">
+      <Link to="/" className="text-accent hover:text-accent-hover">
         Go to sanding history
       </Link>
 
-      <h2 className="font-semibold text-zinc-900">Sanding video</h2>
+      <h2 className="mt-2 text-2xl text-fg">Sanding video</h2>
       <p>
-        <span className="font-semibold text-zinc-900">Location:</span>{' '}
-        {locationId}
+        <span className="font-medium text-fg-muted">Location:</span>{' '}
+        <span className="font-mono">{locationId}</span>
       </p>
       <p>
-        <span className="font-semibold text-zinc-900">Machine:</span>{' '}
-        {machineName}
+        <span className="font-medium text-fg-muted">Machine:</span>{' '}
+        <span className="font-mono">{machineName}</span>
       </p>
       {fileName ? (
         <p>
-          <span className="font-semibold text-zinc-900">File name:</span>{' '}
-          {fileName}
+          <span className="font-medium text-fg-muted">File name:</span>{' '}
+          <span className="font-mono">{fileName}</span>
         </p>
       ) : (
         <p>
-          <span className="font-semibold text-zinc-900">File ID:</span>{' '}
-          {videoId}
+          <span className="font-medium text-fg-muted">File ID:</span>{' '}
+          <span className="font-mono">{videoId}</span>
         </p>
       )}
 
-      {loading && <p>Loading video...</p>}
-      {error && <p className="text-red-600">Error: {error}</p>}
+      {loading && <p className="text-fg-muted">Loading video...</p>}
+      {error && <p className="text-danger">Error: {error}</p>}
 
       {signedUrl && !loading && !error && (
         <React.Fragment>
@@ -91,11 +91,11 @@ function VideoDetailPage() {
             ref={videoRef}
             src={signedUrl}
             controls
-            className="w-full max-w-[1000px] aspect-video rounded-lg"
+            className="w-full max-w-[1000px] aspect-video rounded-sm bg-black"
             onLoadedMetadata={setVideoStartingLocation}
           />
 
-          <div className="video-modal-buttons">
+          <div className="mt-2">
             <VideoShareButtons
               baseUrl={window.location.href}
               videoRef={videoRef}

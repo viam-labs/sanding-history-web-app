@@ -19,9 +19,9 @@ describe('getPieceColor', () => {
     expect(color).toHaveProperty('bg')
     expect(color).toHaveProperty('text')
     expect(color).toHaveProperty('hoverBg')
-    expect(color.bg).toMatch(/^bg-\w+-(50|100)$/)
-    expect(color.text).toMatch(/^text-\w+-(600|700)$/)
-    expect(color.hoverBg).toMatch(/^hover:bg-\w+-(100|200)$/)
+    expect(color.bg).toBe(`bg-${color.family}-400/10`)
+    expect(color.text).toBe(`text-${color.family}-300`)
+    expect(color.hoverBg).toBe(`hover:bg-${color.family}-400/20`)
   })
 
   it('handles empty string', () => {
@@ -48,25 +48,25 @@ describe('getPieceColor', () => {
     const baseId = 'test-piece'
     const baseColor = getPieceColor(baseId)
     const shifted = getPieceColor(baseId, baseColor)
-    expect(shifted.bg).not.toEqual(baseColor.bg)
+    expect(shifted.family).not.toEqual(baseColor.family)
   })
 
   it('skips visually similar families when avoiding', () => {
     const yellowColor = getPieceColor('piece-1')
     const amberColor = getPieceColor('piece-24')
-    expect(yellowColor.bg).toBe('bg-yellow-50')
-    expect(amberColor.bg).toBe('bg-amber-100')
+    expect(yellowColor.family).toBe('yellow')
+    expect(amberColor.family).toBe('amber')
 
     const result = getPieceColor('piece-24', yellowColor)
-    expect(result.bg).not.toBe('bg-amber-100')
-    expect(result.bg).not.toBe('bg-yellow-50')
+    expect(result.family).not.toBe('amber')
+    expect(result.family).not.toBe('yellow')
   })
 
   it('returns the natural color when avoid family is not similar', () => {
     const yellowColor = getPieceColor('piece-1')
     const cyanColor = getPieceColor('piece-5')
-    expect(yellowColor.bg).toBe('bg-yellow-50')
-    expect(cyanColor.bg).toBe('bg-cyan-50')
+    expect(yellowColor.family).toBe('yellow')
+    expect(cyanColor.family).toBe('cyan')
     expect(getPieceColor('piece-1', cyanColor)).toEqual(yellowColor)
   })
 })
@@ -75,15 +75,15 @@ describe('computeDisplayedColors', () => {
   it('returns the natural color for each pass when there are no conflicts', () => {
     const passes = [{ piece_id: 'piece-12' }, { piece_id: 'piece-25' }]
     const colors = computePieceColors(passes)
-    expect(colors[0]?.bg).toBe('bg-orange-50')
-    expect(colors[1]?.bg).toBe('bg-violet-100')
+    expect(colors[0]?.family).toBe('orange')
+    expect(colors[1]?.family).toBe('violet')
   })
 
   it('returns undefined for passes without a piece_id', () => {
     const passes = [{ piece_id: undefined }, { piece_id: 'piece-1' }]
     const colors = computePieceColors(passes)
     expect(colors[0]).toBeUndefined()
-    expect(colors[1]?.bg).toBe('bg-yellow-50')
+    expect(colors[1]?.family).toBe('yellow')
   })
 
   it('keeps the same color for consecutive rows with the same piece_id', () => {
@@ -93,9 +93,9 @@ describe('computeDisplayedColors', () => {
       { piece_id: 'piece-7' },
     ]
     const colors = computePieceColors(passes)
-    expect(colors[0]?.bg).toBe('bg-green-100')
-    expect(colors[1]?.bg).toBe('bg-green-100')
-    expect(colors[2]?.bg).toBe('bg-green-100')
+    expect(colors[0]?.family).toBe('green')
+    expect(colors[1]?.family).toBe('green')
+    expect(colors[2]?.family).toBe('green')
   })
 
   it('resumes normal avoidance after a same-piece run ends', () => {
@@ -105,9 +105,9 @@ describe('computeDisplayedColors', () => {
       { piece_id: 'piece-0' }, // teal (natural) - avoid = green
     ]
     const colors = computePieceColors(passes)
-    expect(colors[0]?.bg).toBe('bg-green-100')
-    expect(colors[1]?.bg).toBe('bg-green-100')
-    expect(colors[2]?.bg).toBe('bg-teal-100')
+    expect(colors[0]?.family).toBe('green')
+    expect(colors[1]?.family).toBe('green')
+    expect(colors[2]?.family).toBe('teal')
   })
 
   it('handles an empty array', () => {
@@ -117,6 +117,6 @@ describe('computeDisplayedColors', () => {
   it('handles a single pass', () => {
     const colors = computePieceColors([{ piece_id: 'piece-1' }])
     expect(colors).toHaveLength(1)
-    expect(colors[0]?.bg).toBe('bg-yellow-50')
+    expect(colors[0]?.family).toBe('yellow')
   })
 })

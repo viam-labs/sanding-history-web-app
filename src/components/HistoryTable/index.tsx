@@ -31,8 +31,8 @@ const HistoryTable: React.FC = () => {
   }, [groupedPasses])
 
   return (
-    <div className="viam-table-container">
-      <table className="viam-table">
+    <div className="border border-line overflow-x-auto max-w-full">
+      <table className="history-table w-full min-w-[960px] border-collapse text-[13px]">
         <thead>
           <tr>
             <th className="w-5"></th>
@@ -58,11 +58,16 @@ const HistoryTable: React.FC = () => {
                   const globalIndex = `${dayIndex}-${passIndex}`
                   return (
                     <React.Fragment key={globalIndex}>
-                      <SinglePassProvider pass={pass} isIncomplete={incompletePassIds.has(pass.pass_id)}>
+                      <SinglePassProvider
+                        pass={pass}
+                        isIncomplete={incompletePassIds.has(pass.pass_id)}
+                      >
                         <Suspense
                           fallback={
                             <tr>
-                              <td colSpan={12}>Loading...</td>
+                              <td colSpan={12} className="text-fg-subtle">
+                                Loading…
+                              </td>
                             </tr>
                           }
                         >

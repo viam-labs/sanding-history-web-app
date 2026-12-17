@@ -47,19 +47,19 @@ const VideoShareButtons: React.FC<VideoShareButtonsProps> = ({
   }
 
   return (
-    <div className="video-modal-buttons">
+    <div className="flex flex-row items-center gap-2.5">
       {children}
 
       <button
         title="Share a link to the video's detail page"
-        className="video-modal-button primary w-[90px]"
+        className="cursor-pointer rounded-xs px-2 py-1.5 text-xs font-medium transition-colors w-[90px] bg-accent text-on-accent hover:bg-accent-hover"
         onClick={handleShare}
       >
         {videoShared ? 'Link copied!' : 'Share link'}
       </button>
       <button
         title="Share link to the video's detail page from the current location within the video"
-        className="video-modal-button secondary w-[190px]"
+        className="cursor-pointer rounded-xs px-2 py-1.5 text-xs font-medium transition-colors w-[190px] border border-line bg-panel text-fg hover:border-fg-subtle"
         onClick={handleShareFromCurrentLocation}
       >
         {videoSharedFromCurrentLocation

@@ -48,7 +48,7 @@ export const PassFiles: React.FC = () => {
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedFileSearchInput(fileSearchInput)
-    }, 300) // 300ms delay
+    }, 300)
 
     return () => {
       clearTimeout(handler)
@@ -116,19 +116,19 @@ export const PassFiles: React.FC = () => {
     return (
       <div className="flex gap-2 items-center">
         <Spinner size="16px" />
-        <p className="text-gray-500 text-sm">Loading files...</p>
+        <p className="text-fg-muted text-sm">Loading files...</p>
       </div>
     )
   }
 
   return (
-    <div className="pass-files-section">
+    <div>
       <h4
         onClick={() => setIsExpanded(!isExpanded)}
-        className="cursor-pointer flex items-center gap-1.5 select-none pl-0.5"
+        className="mt-0 mb-2 text-sm font-medium text-fg cursor-pointer flex items-center gap-1.5 select-none pl-0.5 hover:text-accent transition-colors"
       >
         <span
-          className={`inline-block transition-transform duration-200 text-[10px] ${isExpanded ? 'rotate-90' : 'rotate-0'}`}
+          className={`inline-block transition-transform duration-200 text-[10px] text-fg-subtle ${isExpanded ? 'rotate-90' : 'rotate-0'}`}
         >
           ▶
         </span>
@@ -143,14 +143,14 @@ export const PassFiles: React.FC = () => {
 
       {isExpanded && passFiles.length > 0 && (
         <>
-          <div className="mt-2 ml-3 mb-2">
+          <div className="mt-2 mb-2">
             <input
               type="text"
               placeholder="Search files by filename..."
               value={fileSearchInput}
               onChange={(e) => setFileSearchInput(e.target.value)}
               onClick={(e) => e.stopPropagation()}
-              className="w-fit min-w-[250px] max-w-[400px] px-2.5 py-1.5 text-[13px] border border-gray-200 rounded box-border bg-white"
+              className="field max-w-[400px] placeholder:text-fg-subtle"
             />
             <div className="flex flex-wrap gap-1.5 mt-2">
               {categoryCounts.map(([label, count]) => (
@@ -161,10 +161,10 @@ export const PassFiles: React.FC = () => {
                   onClick={() =>
                     setCategory((current) => (current === label ? null : label))
                   }
-                  className={`px-2 py-0.5 rounded-full border text-xs cursor-pointer whitespace-nowrap ${
+                  className={`px-2 py-0.5 rounded-xs border text-xs cursor-pointer whitespace-nowrap transition-colors ${
                     category === label
-                      ? 'bg-blue-500 border-blue-500 text-white'
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-100'
+                      ? 'border-accent bg-accent/10 text-accent'
+                      : 'border-line bg-panel text-fg-muted hover:text-fg hover:border-fg-subtle'
                   }`}
                 >
                   {label} ({count})
@@ -172,28 +172,26 @@ export const PassFiles: React.FC = () => {
               ))}
             </div>
           </div>
-          <div className="flex flex-col gap-0 overflow-y-auto max-h-[33dvh] overflow-auto border-t border-gray-200 ml-2">
-            <div className="sticky top-0 z-10 flex items-center px-1.5 py-1 bg-gray-100 border-b border-gray-200 text-xs font-medium text-gray-600 min-w-[280px] select-none">
+          <div className="flex flex-col gap-0 overflow-y-auto max-h-[33dvh] overflow-auto border border-line">
+            <div className="sticky top-0 z-10 flex items-center px-3 py-2 bg-panel border-b border-line eyebrow min-w-[280px] select-none">
               <div className="flex items-center gap-2 flex-1 min-w-0">
                 <button
                   type="button"
                   onClick={() => toggleSort('name')}
-                  className="flex-1 text-left cursor-pointer hover:text-gray-900"
+                  className="flex-1 text-left uppercase cursor-pointer hover:text-fg"
                 >
                   Name{sortArrow('name')}
                 </button>
                 <button
                   type="button"
                   onClick={() => toggleSort('size')}
-                  className="w-16 text-right cursor-pointer hover:text-gray-900 whitespace-nowrap"
+                  className="w-16 text-right uppercase cursor-pointer hover:text-fg whitespace-nowrap"
                 >
                   Size{sortArrow('size')}
                 </button>
-                <span className="w-20 text-right">Time</span>
+                <span className="w-24 text-right">Time</span>
               </div>
-              <span aria-hidden className="invisible ml-3 px-2 text-xs">
-                Download
-              </span>
+              <span aria-hidden className="ml-3 w-20 shrink-0" />
             </div>
             {filteredPassFiles.map((file, fileIndex, filteredFiles) => {
               const fileName = baseName(file) || 'Unknown file'
@@ -201,23 +199,23 @@ export const PassFiles: React.FC = () => {
               return (
                 <div
                   key={file.binaryDataId}
-                  className={`flex items-center justify-between px-1.5 py-1 bg-gray-50 hover:bg-gray-100 text-[13px] min-w-[280px] box-border transition-colors duration-200 ${
+                  className={`flex items-center justify-between px-3 py-1.5 bg-ground hover:bg-panel text-[13px] min-w-[280px] box-border transition-colors duration-200 ${
                     fileIndex < filteredFiles.length - 1
-                      ? 'border-b border-gray-200'
+                      ? 'border-b border-line-subtle'
                       : ''
                   }`}
                 >
                   <div className="flex items-center gap-2 flex-1 min-w-0 overflow-hidden">
                     <span
-                      className="text-gray-700 text-ellipsis overflow-hidden whitespace-nowrap flex-1"
+                      className="text-fg text-ellipsis overflow-hidden whitespace-nowrap flex-1"
                       title={file.fileName || fileName}
                     >
                       {fileName}
                     </span>
-                    <span className="w-16 text-right text-gray-500 text-xs whitespace-nowrap shrink-0 tabular-nums">
+                    <span className="w-16 text-right text-fg-muted font-mono text-xs whitespace-nowrap shrink-0 tabular-nums">
                       {formatBytes(file.sizeBytes)}
                     </span>
-                    <span className="w-20 text-right text-gray-400 text-xs whitespace-nowrap shrink-0 tabular-nums">
+                    <span className="w-24 text-right text-fg-subtle font-mono text-xs whitespace-nowrap shrink-0 tabular-nums">
                       {file.timeRequested?.toLocaleTimeString() || ''}
                     </span>
                   </div>
@@ -228,7 +226,7 @@ export const PassFiles: React.FC = () => {
                       e.stopPropagation()
                       handleDownload(file.binaryData)
                     }}
-                    className="ml-3 px-2 py-1.5 bg-blue-500 text-white rounded no-underline text-xs whitespace-nowrap shrink-0 cursor-pointer inline-block border-none hover:bg-blue-600"
+                    className="ml-3 w-20 py-1 text-center rounded-xs no-underline text-xs whitespace-nowrap shrink-0 cursor-pointer inline-block transition-colors border border-line bg-panel text-fg hover:border-accent hover:text-accent"
                   >
                     Download
                   </a>
@@ -236,7 +234,7 @@ export const PassFiles: React.FC = () => {
               )
             })}
             {filteredPassFiles.length === 0 && (
-              <div className="p-3 text-gray-500 text-[13px]">
+              <div className="p-3 text-fg-muted text-[13px]">
                 No files match &ldquo;{fileSearchInput}&rdquo;
               </div>
             )}
@@ -245,7 +243,7 @@ export const PassFiles: React.FC = () => {
       )}
 
       {arePassFilesLoaded && passFiles.length === 0 && (
-        <p className="text-[13px] text-gray-500 mt-2 pl-8">
+        <p className="text-[13px] text-fg-muted mt-2">
           No files found for this pass.
         </p>
       )}

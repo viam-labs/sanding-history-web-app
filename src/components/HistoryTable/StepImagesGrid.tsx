@@ -31,11 +31,10 @@ export const StepImagesGrid = () => {
     }
   }, [pass, images, selectedCamera, before, after])
 
-  // If no images at all, show a message
   if (!before && !after && areImagesLoaded) {
     return (
-      <div className="step-card order-none">
-        <div className="flex h-full items-center justify-center bg-gray-100 rounded p-3 text-gray-400 text-sm">
+      <div className="flex flex-col gap-1.5 min-w-[250px] max-w-[400px] p-4 bg-panel border border-line order-none">
+        <div className="flex h-full items-center justify-center bg-ground rounded-xs p-3 text-fg-subtle text-sm">
           No images captured during this pass
         </div>
       </div>
@@ -44,13 +43,14 @@ export const StepImagesGrid = () => {
 
   return (
     <>
-      {/* Start Image */}
       {before && (
-        <div className="step-card -order-1">
-          <div className="step-name">Start Image</div>
-          <div className="step-duration">
+        <div className="flex flex-col gap-1.5 min-w-[250px] max-w-[400px] p-4 bg-panel border border-line -order-1">
+          <div className="text-sm font-medium text-fg text-center mb-2">
+            Start Image
+          </div>
+          <div className="font-mono tabular-nums text-xs text-fg-muted text-center px-2 py-1 bg-ground rounded-xs">
             {before.timeRequested?.toLocaleTimeString()}
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-fg-subtle ml-2">
               (
               {formatTimeDifference(
                 before.timeRequested?.getTime() || pass.start.getTime(),
@@ -61,7 +61,7 @@ export const StepImagesGrid = () => {
           </div>
 
           <div
-            className="step-image-container clickable-image mt-3 w-full overflow-hidden"
+            className="flex items-center gap-1 mt-3 w-full overflow-hidden cursor-pointer rounded-sm transition-opacity hover:opacity-85"
             onClick={() =>
               openModal({
                 type: ModalType.BEFORE_AFTER,
@@ -75,13 +75,14 @@ export const StepImagesGrid = () => {
         </div>
       )}
 
-      {/* End Image */}
       {after && after !== before && (
-        <div className="step-card order-[999]">
-          <div className="step-name">End Image</div>
-          <div className="step-duration">
+        <div className="flex flex-col gap-1.5 min-w-[250px] max-w-[400px] p-4 bg-panel border border-line order-[999]">
+          <div className="text-sm font-medium text-fg text-center mb-2">
+            End Image
+          </div>
+          <div className="font-mono tabular-nums text-xs text-fg-muted text-center px-2 py-1 bg-ground rounded-xs">
             {after.timeRequested?.toLocaleTimeString()}
-            <span className="text-xs text-gray-500 ml-2">
+            <span className="text-xs text-fg-subtle ml-2">
               (
               {formatTimeDifference(
                 pass.end.getTime(),
@@ -92,7 +93,7 @@ export const StepImagesGrid = () => {
           </div>
 
           <div
-            className="step-image-container clickable-image mt-3 w-full overflow-hidden"
+            className="flex items-center gap-1 mt-3 w-full overflow-hidden cursor-pointer rounded-sm transition-opacity hover:opacity-85"
             onClick={() =>
               openModal({
                 type: ModalType.BEFORE_AFTER,

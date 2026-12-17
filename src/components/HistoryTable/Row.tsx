@@ -121,30 +121,28 @@ const Row = ({ globalIndex, pieceColor }: RowProps) => {
         pieceColor={pieceColor}
       />
       {isExpanded && (
-        <tr className="expanded-content">
-          <td colSpan={12}>
-            <div className="pass-details">
-              {/* Build information section moved inside expanded row */}
-              <RenderIf condition={pass.build_info !== undefined}>
-                <PassInfo
-                  configMetadata={configMetadata}
-                  loadingConfigMetadata={loadingConfigMetadata.has(
-                    pass.pass_id
-                  )}
-                  setConfigMetadata={setConfigMetadata}
-                  fetchConfigMetadata={fetchConfigMetadata}
-                />
-              </RenderIf>
-
-              <div className="passes-container">
+        <tr>
+          <td
+            colSpan={12}
+            className="p-0 bg-panel border-b-line shadow-[inset_2px_0_0_var(--color-accent)]"
+          >
+            <div>
+              <div className="flex flex-col gap-4 p-4">
+                <RenderIf condition={pass.build_info !== undefined}>
+                  <PassInfo
+                    configMetadata={configMetadata}
+                    loadingConfigMetadata={loadingConfigMetadata.has(
+                      pass.pass_id
+                    )}
+                    setConfigMetadata={setConfigMetadata}
+                    fetchConfigMetadata={fetchConfigMetadata}
+                  />
+                </RenderIf>
                 <StepsGrid />
 
-                {/* Diagnosis and Notes Section - shows for all passes, diagnosis fields only for failed */}
                 <Diagnosis />
 
-                {/* Parent container for Files and Notes columns */}
-                <div className="flex mx-3">
-                  {/* Column 1: Files captured during this pass */}
+                <div className="flex">
                   <div className="flex-[2_1_0%] min-w-0">
                     <PassFiles />
                   </div>

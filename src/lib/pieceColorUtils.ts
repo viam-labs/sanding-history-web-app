@@ -7,50 +7,107 @@
  */
 
 const PIECE_COLORS = [
-  { bg: 'bg-blue-50', text: 'text-blue-600', hoverBg: 'hover:bg-blue-100' },
   {
-    bg: 'bg-orange-50',
-    text: 'text-orange-600',
-    hoverBg: 'hover:bg-orange-100',
+    family: 'blue',
+    bg: 'bg-blue-400/10',
+    text: 'text-blue-300',
+    hoverBg: 'hover:bg-blue-400/20',
   },
   {
-    bg: 'bg-emerald-50',
-    text: 'text-emerald-600',
-    hoverBg: 'hover:bg-emerald-100',
-  },
-  { bg: 'bg-rose-50', text: 'text-rose-600', hoverBg: 'hover:bg-rose-100' },
-  {
-    bg: 'bg-violet-100',
-    text: 'text-violet-700',
-    hoverBg: 'hover:bg-violet-200',
-  },
-  { bg: 'bg-amber-100', text: 'text-amber-700', hoverBg: 'hover:bg-amber-200' },
-  { bg: 'bg-cyan-50', text: 'text-cyan-600', hoverBg: 'hover:bg-cyan-100' },
-  { bg: 'bg-pink-100', text: 'text-pink-700', hoverBg: 'hover:bg-pink-200' },
-  { bg: 'bg-green-100', text: 'text-green-700', hoverBg: 'hover:bg-green-200' },
-  {
-    bg: 'bg-indigo-100',
-    text: 'text-indigo-700',
-    hoverBg: 'hover:bg-indigo-200',
+    family: 'orange',
+    bg: 'bg-orange-400/10',
+    text: 'text-orange-300',
+    hoverBg: 'hover:bg-orange-400/20',
   },
   {
-    bg: 'bg-yellow-50',
-    text: 'text-yellow-600',
-    hoverBg: 'hover:bg-yellow-100',
+    family: 'emerald',
+    bg: 'bg-emerald-400/10',
+    text: 'text-emerald-300',
+    hoverBg: 'hover:bg-emerald-400/20',
   },
-  { bg: 'bg-teal-100', text: 'text-teal-700', hoverBg: 'hover:bg-teal-200' },
   {
-    bg: 'bg-fuchsia-50',
-    text: 'text-fuchsia-600',
-    hoverBg: 'hover:bg-fuchsia-100',
+    family: 'rose',
+    bg: 'bg-rose-400/10',
+    text: 'text-rose-300',
+    hoverBg: 'hover:bg-rose-400/20',
   },
-  { bg: 'bg-lime-50', text: 'text-lime-600', hoverBg: 'hover:bg-lime-100' },
-  { bg: 'bg-sky-100', text: 'text-sky-700', hoverBg: 'hover:bg-sky-200' },
-  { bg: 'bg-red-100', text: 'text-red-700', hoverBg: 'hover:bg-red-200' },
   {
-    bg: 'bg-purple-50',
-    text: 'text-purple-600',
-    hoverBg: 'hover:bg-purple-100',
+    family: 'violet',
+    bg: 'bg-violet-400/10',
+    text: 'text-violet-300',
+    hoverBg: 'hover:bg-violet-400/20',
+  },
+  {
+    family: 'amber',
+    bg: 'bg-amber-400/10',
+    text: 'text-amber-300',
+    hoverBg: 'hover:bg-amber-400/20',
+  },
+  {
+    family: 'cyan',
+    bg: 'bg-cyan-400/10',
+    text: 'text-cyan-300',
+    hoverBg: 'hover:bg-cyan-400/20',
+  },
+  {
+    family: 'pink',
+    bg: 'bg-pink-400/10',
+    text: 'text-pink-300',
+    hoverBg: 'hover:bg-pink-400/20',
+  },
+  {
+    family: 'green',
+    bg: 'bg-green-400/10',
+    text: 'text-green-300',
+    hoverBg: 'hover:bg-green-400/20',
+  },
+  {
+    family: 'indigo',
+    bg: 'bg-indigo-400/10',
+    text: 'text-indigo-300',
+    hoverBg: 'hover:bg-indigo-400/20',
+  },
+  {
+    family: 'yellow',
+    bg: 'bg-yellow-400/10',
+    text: 'text-yellow-300',
+    hoverBg: 'hover:bg-yellow-400/20',
+  },
+  {
+    family: 'teal',
+    bg: 'bg-teal-400/10',
+    text: 'text-teal-300',
+    hoverBg: 'hover:bg-teal-400/20',
+  },
+  {
+    family: 'fuchsia',
+    bg: 'bg-fuchsia-400/10',
+    text: 'text-fuchsia-300',
+    hoverBg: 'hover:bg-fuchsia-400/20',
+  },
+  {
+    family: 'lime',
+    bg: 'bg-lime-400/10',
+    text: 'text-lime-300',
+    hoverBg: 'hover:bg-lime-400/20',
+  },
+  {
+    family: 'sky',
+    bg: 'bg-sky-400/10',
+    text: 'text-sky-300',
+    hoverBg: 'hover:bg-sky-400/20',
+  },
+  {
+    family: 'red',
+    bg: 'bg-red-400/10',
+    text: 'text-red-300',
+    hoverBg: 'hover:bg-red-400/20',
+  },
+  {
+    family: 'purple',
+    bg: 'bg-purple-400/10',
+    text: 'text-purple-300',
+    hoverBg: 'hover:bg-purple-400/20',
   },
 ] as const
 
@@ -78,11 +135,6 @@ const SIMILAR_FAMILIES: Record<string, string[]> = {
   blue: ['indigo'],
   red: ['orange'],
   orange: ['red'],
-}
-
-function extractFamily(bgClass: string): string {
-  const match = bgClass.match(/^bg-(\w+)-\d+$/)
-  return match?.[1] ?? ''
 }
 
 /**
@@ -132,17 +184,17 @@ export function getPieceColor(pieceId: string, avoid?: PieceColor): PieceColor {
   const color = PIECE_COLORS[index]
   if (!avoid) return color
 
-  const avoidFamily = extractFamily(avoid.bg)
+  const avoidFamily = avoid.family
   const avoidSet = new Set([
     avoidFamily,
     ...(SIMILAR_FAMILIES[avoidFamily] ?? []),
   ])
-  const colorFamily = extractFamily(color.bg)
+  const colorFamily = color.family
 
   if (avoidSet.has(colorFamily)) {
     for (let offset = 1; offset < PIECE_COLORS.length; offset++) {
       const candidate = PIECE_COLORS[(index + offset) % PIECE_COLORS.length]
-      if (!avoidSet.has(extractFamily(candidate.bg))) return candidate
+      if (!avoidSet.has(candidate.family)) return candidate
     }
   }
   return color
