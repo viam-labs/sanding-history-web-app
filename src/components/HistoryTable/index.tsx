@@ -32,7 +32,7 @@ const HistoryTable: React.FC = () => {
 
   return (
     <div className="border border-line overflow-x-auto max-w-full">
-      <table className="history-table w-full min-w-[960px] border-collapse text-[13px]">
+      <table className="data-table w-full min-w-[960px] border-collapse text-[13px]">
         <thead>
           <tr>
             <th className="w-5"></th>
