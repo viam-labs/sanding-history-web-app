@@ -131,11 +131,11 @@ const VideoStoreSelector: React.FC<VideoStoreSelectorProps> = ({
   // Show label with message when robot not connected
   if (!robotClient) {
     return (
-      <div className="video-store-selector">
-        <label className="video-store-selector-label">
+      <div className="mb-4">
+        <label className="eyebrow mb-2 block">
           Select video store resource
         </label>
-        <div className="video-store-selector-message info">
+        <div className="mt-2 text-sm text-fg-subtle">
           Connect to a robot to select a video store
         </div>
       </div>
@@ -143,11 +143,8 @@ const VideoStoreSelector: React.FC<VideoStoreSelectorProps> = ({
   }
 
   return (
-    <div className="video-store-selector">
-      <label
-        htmlFor="video-store-select"
-        className="video-store-selector-label"
-      >
+    <div className="mb-4">
+      <label htmlFor="video-store-select" className="eyebrow mb-2 block">
         Select video store resource
       </label>
 
@@ -157,7 +154,7 @@ const VideoStoreSelector: React.FC<VideoStoreSelectorProps> = ({
           value={selectedResource}
           onChange={(e) => handleResourceSelect(e.target.value)}
           disabled={isLoading}
-          className="video-store-selector-select"
+          className="field"
         >
           <option value="">
             {isLoading
@@ -172,24 +169,22 @@ const VideoStoreSelector: React.FC<VideoStoreSelectorProps> = ({
         </select>
 
         {isLoading && (
-          <div className="video-store-selector-spinner-container">
-            <div className="video-store-selector-spinner"></div>
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-end pr-3">
+            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-accent"></div>
           </div>
         )}
       </div>
 
-      {error && (
-        <div className="video-store-selector-message error">{error}</div>
-      )}
+      {error && <div className="mt-2 text-sm text-danger">{error}</div>}
 
       {resources.length === 0 && !isLoading && !error && (
-        <div className="video-store-selector-message info">
+        <div className="mt-2 text-sm text-fg-subtle">
           No video store resources found
         </div>
       )}
 
       {selectedResource && !error && (
-        <div className="video-store-selector-message success">
+        <div className="mt-2 text-sm text-success">
           ✓ Connected to: {selectedResource}
         </div>
       )}

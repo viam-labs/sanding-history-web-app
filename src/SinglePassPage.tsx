@@ -101,22 +101,21 @@ function SinglePassPageContent() {
   }, [pass.pass_id, partId])
 
   return (
-    <div className="pass-details">
-      <RenderIf condition={pass.build_info !== undefined}>
-        <PassInfo
-          configMetadata={configMetadata}
-          loadingConfigMetadata={loadingConfigMetadata.has(pass.pass_id)}
-          setConfigMetadata={setConfigMetadata}
-          fetchConfigMetadata={fetchConfigMetadata}
-        />
-      </RenderIf>
-
-      <div className="passes-container">
+    <div>
+      <div className="flex flex-col gap-4 p-4">
+        <RenderIf condition={pass.build_info !== undefined}>
+          <PassInfo
+            configMetadata={configMetadata}
+            loadingConfigMetadata={loadingConfigMetadata.has(pass.pass_id)}
+            setConfigMetadata={setConfigMetadata}
+            fetchConfigMetadata={fetchConfigMetadata}
+          />
+        </RenderIf>
         <StepsGrid />
 
         <Diagnosis />
 
-        <div className="flex mx-3">
+        <div className="flex">
           <div className="flex-[2_1_0%] min-w-0">
             <PassFiles />
           </div>
@@ -135,13 +134,13 @@ function SinglePassPage() {
   if (!pass) {
     return (
       <div className="p-5 w-full">
-        <Link to="/" className="text-blue-500 hover:underline">
+        <Link to="/" className="text-accent hover:text-accent-hover text-sm">
           ← Back to sanding history
         </Link>
         {passSummaries.length === 0 ? (
-          <div className="mt-4 text-gray-600">Loading pass data...</div>
+          <div className="mt-4 text-fg-muted">Loading pass data...</div>
         ) : (
-          <div className="mt-4 text-red-600">
+          <div className="mt-4 text-danger">
             Pass not found: <code>{passId}</code>
           </div>
         )}
@@ -150,21 +149,25 @@ function SinglePassPage() {
   }
 
   return (
-    <div className="appInterface">
-      <header className="flex items-center gap-4 sticky top-0 z-10 mb-4 px-4 py-3 border-b bg-zinc-50 md:shadow-xs flex-wrap">
-        <Link to="/" className="text-blue-500 hover:underline text-sm shrink-0">
-          ← Back to sanding history
+    <div className="min-h-screen flex flex-col">
+      <header className="flex items-center gap-4 flex-wrap sticky top-0 z-10 px-6 h-14 border-b border-line bg-ground/90 backdrop-blur">
+        <Link
+          to="/"
+          className="font-mono text-[12px] uppercase tracking-[0.12em] text-accent hover:text-accent-hover shrink-0"
+        >
+          ← Sanding history
         </Link>
-        <div className="font-semibold text-zinc-900 text-sm">
+        <span className="h-5 w-px bg-line" aria-hidden="true" />
+        <div className="font-mono text-sm text-fg">
           Pass {pass.pass_id.substring(0, 8)}
         </div>
         <StatusBadge pass={pass} isIncomplete={false} />
-        <div className="text-sm text-zinc-600">
+        <div className="font-mono tabular-nums text-xs text-fg-muted">
           {pass.start.toLocaleString()} – {pass.end.toLocaleTimeString()}
         </div>
       </header>
 
-      <main className="mainContent">
+      <main className="w-full min-w-0 max-w-[1920px] mx-auto px-2 sm:px-4 md:px-6 lg:px-8 pt-6 flex flex-col gap-6">
         <CameraProvider>
           <VideoStoreProvider>
             <SinglePassProvider pass={pass} isIncomplete={false}>

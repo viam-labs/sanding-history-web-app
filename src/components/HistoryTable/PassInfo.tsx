@@ -106,22 +106,24 @@ export const PassInfo: React.FC<PassInfoProps> = ({
 
   return (
     <div className="flex gap-8">
-      <div className="info-section">
+      <div>
         <div className="flex items-center mb-3">
-          <h4 className="m-0">Pass details</h4>
+          <h4 className="m-0 text-sm font-medium text-fg">Pass details</h4>
         </div>
-        <div className="info-grid">
+        <div className="flex flex-wrap items-end gap-2">
           {passMode !== undefined && (
-            <div className="info-item">
-              <span className="info-label">Mode</span>
-              <span className="info-value">{passMode}</span>
+            <div className="flex flex-col gap-1.5">
+              <span className="eyebrow">Mode</span>
+              <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
+                {passMode}
+              </span>
             </div>
           )}
 
           {sandingDistanceMm !== undefined && (
-            <div className="info-item">
-              <span className="info-label">Sanding Distance</span>
-              <span className="info-value">
+            <div className="flex flex-col gap-1.5">
+              <span className="eyebrow">Sanding Distance</span>
+              <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
                 {sandingDistanceMm >= 1000
                   ? `${(sandingDistanceMm / 1000).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} m`
                   : `${sandingDistanceMm.toFixed(1)} mm`}
@@ -129,90 +131,97 @@ export const PassInfo: React.FC<PassInfoProps> = ({
             </div>
           )}
 
-          <SandingSpeed execMs={getExecutionTimeMs(pass)} sandingDistanceMm={sandingDistanceMm} />
+          <SandingSpeed
+            execMs={getExecutionTimeMs(pass)}
+            sandingDistanceMm={sandingDistanceMm}
+          />
         </div>
       </div>
-      <div className="info-section">
+      <div>
         <div className="flex items-center mb-3">
-          <h4 className="m-0">Build information</h4>
+          <h4 className="m-0 text-sm font-medium text-fg">Build information</h4>
         </div>
 
         {buildInfo?.version ||
         buildInfo?.git_revision ||
         buildInfo?.date_compiled ? (
-          <div className="info-grid">
-            {/* Version */}
+          <div className="flex flex-wrap items-end gap-2">
             {buildInfo?.version && (
-              <div className="info-item">
-                <span className="info-label">Version</span>
-                <span className="info-value">{buildInfo?.version}</span>
+              <div className="flex flex-col gap-1.5">
+                <span className="eyebrow">Version</span>
+                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
+                  {buildInfo?.version}
+                </span>
               </div>
             )}
 
-            {/* Git Revision */}
             {buildInfo?.git_revision && (
-              <div className="info-item">
-                <span className="info-label">Git revision</span>
-                <span className="info-value">{buildInfo?.git_revision}</span>
+              <div className="flex flex-col gap-1.5">
+                <span className="eyebrow">Git revision</span>
+                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
+                  {buildInfo?.git_revision}
+                </span>
               </div>
             )}
 
-            {/* Date Compiled */}
             {buildInfo?.date_compiled && (
-              <div className="info-item">
-                <span className="info-label">Date compiled</span>
-                <span className="info-value">{buildInfo?.date_compiled}</span>
+              <div className="flex flex-col gap-1.5">
+                <span className="eyebrow">Date compiled</span>
+                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
+                  {buildInfo?.date_compiled}
+                </span>
               </div>
             )}
           </div>
         ) : (
-          <div className="info-notice">
+          <div className="text-xs text-fg-muted py-1">
             Build information not available for this run.
           </div>
         )}
       </div>
       {CONFIG_HISTORY_ENABLED && (
-        <div className="info-section">
+        <div>
           <div className="flex items-center mb-3">
-            <h4 className="m-0">Config information</h4>
-            {/* Only show the badge if the metadata for both passes has been loaded and they are different. */}
+            <h4 className="m-0 text-sm font-medium text-fg">
+              Config information
+            </h4>
             {configChanged && (
-              <div className="ml-3 text-xs text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full font-medium">
+              <div className="ml-3 text-xs text-info bg-info/10 border border-info/30 px-2 py-0.5 rounded-xs font-medium">
                 Config changed since last run
               </div>
             )}
           </div>
 
           {loadingConfigMetadata ? (
-            <div className="flex items-center gap-2 mb-3 text-gray-500 text-sm">
-              <div className="w-4 h-4 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
+            <div className="flex items-center gap-2 mb-3 text-fg-muted text-sm">
+              <div className="w-4 h-4 border-2 border-accent/20 border-t-accent rounded-full animate-spin" />
               Loading config info...
             </div>
           ) : configMetadata.has(pass.pass_id) ? (
-            <div className="info-grid mb-3">
+            <div className="flex flex-wrap items-end gap-2 mb-3">
               {(() => {
                 const metadata = configMetadata.get(pass.pass_id)!
                 return (
                   <>
-                    <div className="info-item">
-                      <span className="info-label">Timestamp</span>
-                      <span className="info-value">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="eyebrow">Timestamp</span>
+                      <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
                         {metadata.configTimestamp.toLocaleString()}
                       </span>
                     </div>
-                    <div className="info-item">
+                    <div className="flex flex-col gap-1.5">
                       <button
                         onClick={() => handleDownloadConfig(pass)}
                         disabled={downloadingConfig}
-                        className={`px-3 py-1.5 text-xs text-white border-none rounded transition-colors duration-200 flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 text-xs rounded-xs transition-colors duration-200 flex items-center gap-1.5 ${
                           downloadingConfig
-                            ? 'bg-gray-400 cursor-not-allowed'
-                            : 'bg-blue-500 hover:bg-blue-600 cursor-pointer'
+                            ? 'border border-line bg-panel text-fg-subtle cursor-not-allowed'
+                            : 'border border-line bg-panel text-fg hover:border-accent hover:text-accent cursor-pointer'
                         }`}
                       >
                         {downloadingConfig ? (
                           <>
-                            <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
                             Downloading...
                           </>
                         ) : (

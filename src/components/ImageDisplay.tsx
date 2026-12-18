@@ -69,7 +69,7 @@ const ImageDisplay: React.FC<ImageDisplayProps> = ({
   if (isLoading) {
     return (
       <div
-        className={`w-[300px] h-full bg-gray-100 rounded flex items-center justify-center text-gray-500 ${className || ''}`}
+        className={`w-[300px] h-full bg-ground rounded-sm flex items-center justify-center text-fg-muted ${className || ''}`}
       >
         Loading...
       </div>
@@ -79,16 +79,16 @@ const ImageDisplay: React.FC<ImageDisplayProps> = ({
   if (hasError || !imageUrl) {
     return (
       <div
-        className={`w-[300px] h-[225px] bg-gray-100 rounded flex flex-col items-center justify-center text-red-500 text-sm text-center p-5 ${className || ''}`}
+        className={`w-[300px] h-[225px] bg-ground rounded-sm flex flex-col items-center justify-center text-danger text-sm text-center p-5 ${className || ''}`}
       >
         <div>Failed to load image</div>
         {errorMessage && (
-          <div className="text-xs mt-2 text-gray-400 max-w-[260px] overflow-hidden text-ellipsis">
+          <div className="text-xs mt-2 text-fg-subtle max-w-[260px] overflow-hidden text-ellipsis">
             {errorMessage}
           </div>
         )}
         {binaryData.fileName && (
-          <div className="text-xs mt-2 text-gray-400">
+          <div className="font-mono text-xs mt-2 text-fg-subtle">
             {binaryData.fileName.split('/').pop()}
           </div>
         )}
@@ -100,7 +100,7 @@ const ImageDisplay: React.FC<ImageDisplayProps> = ({
     <img
       src={imageUrl}
       alt={alt}
-      className={`w-full max-w-full max-h-[225px] rounded object-contain block ${className || ''}`}
+      className={`w-full max-w-full max-h-[225px] rounded-sm object-contain block ${className || ''}`}
       onError={() => {
         setHasError(true)
         setErrorMessage('Image failed to render after loading')

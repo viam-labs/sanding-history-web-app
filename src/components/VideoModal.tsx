@@ -82,19 +82,28 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
   }
 
   return (
-    <div className="video-modal-overlay" onClick={closeVideoModal}>
-      <div className="video-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="video-modal-header">
-          <button className="video-modal-close" onClick={closeVideoModal}>
+    <div
+      className="fixed inset-0 z-1000 flex items-center justify-center bg-black/70 backdrop-blur-sm"
+      onClick={closeVideoModal}
+    >
+      <div
+        className="w-[90%] max-w-[600px] max-h-[90vh] overflow-hidden rounded-xs border border-line bg-panel"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-end border-b border-line px-5 py-4">
+          <button
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs text-2xl leading-none text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg"
+            onClick={closeVideoModal}
+          >
             ×
           </button>
         </div>
 
-        <div className="video-modal-content">
-          <div className="video-modal-player">
+        <div className="p-5">
+          <div className="relative mb-5 flex h-[300px] flex-col items-center justify-center overflow-hidden rounded-sm bg-black text-fg-muted">
             {loadingModalVideo ? (
               <>
-                <div className="loading-spinner">⏳</div>
+                <div className="mb-2.5 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
                 <p>Loading video...</p>
               </>
             ) : modalVideoUrl ? (
@@ -103,7 +112,7 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
                 controls
                 autoPlay
                 src={modalVideoUrl}
-                className="w-full h-full rounded-lg"
+                className="h-full w-full rounded-sm object-contain"
                 onError={(e) => {
                   console.error('Video playback error:', e)
                   alert('Error playing video')
@@ -111,17 +120,17 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
               />
             ) : (
               <>
-                <div className="loading-spinner">⏳</div>
+                <div className="mb-2.5 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
                 <p>Loading video...</p>
               </>
             )}
           </div>
 
-          <div className="video-modal-info">
+          <div className="flex flex-col gap-3 text-sm text-fg-muted">
             <VideoShareButtons baseUrl={videoPageURL} videoRef={videoRef}>
               <a
                 href={videoPageURL}
-                className="text-blue-500"
+                className="text-accent hover:text-accent-hover"
                 target="_blank"
                 title="Go to the video's detail page"
                 rel="noreferrer"
@@ -131,14 +140,14 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
             </VideoShareButtons>
 
             <p>
-              <strong>File:</strong>{' '}
+              <strong className="font-medium text-fg">File:</strong>{' '}
               {selectedVideo.uri ? (
                 <a
                   href={selectedVideo.uri}
                   download={
                     selectedVideo.fileName?.split('/').pop() || 'video.mp4'
                   }
-                  className="text-blue-500 underline cursor-pointer hover:text-blue-600"
+                  className="cursor-pointer font-mono text-accent underline underline-offset-2 hover:text-accent-hover"
                 >
                   {selectedVideo.fileName || 'Unknown'}
                 </a>

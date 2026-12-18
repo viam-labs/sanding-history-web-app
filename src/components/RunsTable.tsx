@@ -40,20 +40,19 @@ const RunsTable: React.FC<RunsTableProps> = ({ runData }) => {
   }
 
   return (
-    <div className="runs-table-container">
-      <h2>Run Details</h2>
+    <div className="text-fg">
+      <h2 className="text-lg text-fg">Run Details</h2>
 
-      {/* Summary Information */}
-      <div className="run-summary">
-        <div className={`status ${runData.success ? 'success' : 'error'}`}>
+      <div className="flex flex-col gap-2 text-sm">
+        <div className={runData.success ? 'text-success' : 'text-danger'}>
           <strong>Status:</strong> {runData.success ? 'Success' : 'Failed'}
         </div>
         {runData.err_string && (
-          <div className="error-message">
+          <div className="my-2 rounded-xs border border-danger/30 bg-danger/10 p-3 text-xs leading-snug break-words text-danger">
             <strong>Error:</strong> {runData.err_string}
           </div>
         )}
-        <div className="timing-info">
+        <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono tabular-nums text-fg-muted">
           <span>
             <strong>Start:</strong> {formatDate(runData.start)}
           </span>
@@ -67,37 +66,43 @@ const RunsTable: React.FC<RunsTableProps> = ({ runData }) => {
         </div>
       </div>
 
-      {/* Steps Table */}
-      <div className="table-container mt-5 overflow-x-auto">
-        <table className="w-full border-collapse">
+      <div className="mt-5 overflow-x-auto border border-line">
+        <table className="w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-gray-100">
-              <th className="p-3 text-left border-b-2 border-gray-300">
+            <tr className="bg-panel">
+              <th className="p-3 text-left border-b border-line eyebrow font-medium">
                 Step Name
               </th>
-              <th className="p-3 text-left border-b-2 border-gray-300">
+              <th className="p-3 text-left border-b border-line eyebrow font-medium">
                 Start Time
               </th>
-              <th className="p-3 text-left border-b-2 border-gray-300">
+              <th className="p-3 text-left border-b border-line eyebrow font-medium">
                 End Time
               </th>
-              <th className="p-3 text-left border-b-2 border-gray-300">
+              <th className="p-3 text-left border-b border-line eyebrow font-medium">
                 Duration
               </th>
             </tr>
           </thead>
           <tbody>
             {tableData.map((row) => (
-              <tr key={row.id} className="border-b border-gray-200">
+              <tr
+                key={row.id}
+                className="border-b border-line-subtle hover:bg-panel-hover"
+              >
                 <td className="p-2.5">{row.name}</td>
-                <td className="p-2.5">{row.start}</td>
-                <td className="p-2.5">{row.end}</td>
-                <td className="p-2.5">{row.duration}</td>
+                <td className="p-2.5 font-mono tabular-nums text-fg-muted">
+                  {row.start}
+                </td>
+                <td className="p-2.5 font-mono tabular-nums text-fg-muted">
+                  {row.end}
+                </td>
+                <td className="p-2.5 font-mono tabular-nums">{row.duration}</td>
               </tr>
             ))}
             {tableData.length === 0 && (
               <tr>
-                <td colSpan={4} className="p-5 text-center text-gray-500">
+                <td colSpan={4} className="p-5 text-center text-fg-subtle">
                   No data available
                 </td>
               </tr>

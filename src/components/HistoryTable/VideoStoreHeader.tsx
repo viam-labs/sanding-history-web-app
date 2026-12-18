@@ -10,7 +10,7 @@ export const VideoStoreHeader: React.FC<VideoStoreHeaderProps> = ({
   return (
     <>
       <div
-        className="text-[8px] font-semibold text-slate-500 bg-slate-200 px-2 py-0.5 rounded uppercase tracking-wide flex items-center mb-3 overflow-hidden text-ellipsis whitespace-nowrap"
+        className="eyebrow text-[10px] px-0 py-0.5 border-b border-line-subtle flex items-center mb-3 overflow-hidden text-ellipsis whitespace-nowrap"
         title={`Video from: ${storeName}`}
       >
         <span className="text-base shrink-0">🎬</span>

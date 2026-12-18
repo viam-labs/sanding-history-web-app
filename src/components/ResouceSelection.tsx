@@ -12,10 +12,10 @@ export const ResourceSelection: React.FC = () => {
   return (
     <div className="flex gap-8">
       {machineName && (
-        <div className="video-store-selector">
-          <div className="video-store-selector-label mb-2.5">Machine name</div>
+        <div className="mb-4">
+          <div className="eyebrow mb-2">Machine name</div>
           <div>
-            <span className="inline-block bg-gray-100 text-zinc-800 px-3 py-2 rounded-md text-sm font-semibold">
+            <span className="inline-block border border-line bg-panel px-3 py-2 rounded-xs font-mono text-[13px] leading-5 text-fg">
               {machineName}
             </span>
           </div>
@@ -24,12 +24,12 @@ export const ResourceSelection: React.FC = () => {
 
       <VideoStoreSelector onVideoStoreSelected={setVideoStoreClient} />
 
-      <div className="video-store-selector">
-        <label htmlFor="camera-select" className="video-store-selector-label">
+      <div className="mb-4">
+        <label htmlFor="camera-select" className="eyebrow mb-2 block">
           Select camera resource
         </label>
         {!robotClient ? (
-          <div className="video-store-selector-message info">
+          <div className="flex items-center h-[38px] text-sm text-fg-subtle">
             Connect to a robot to select a camera
           </div>
         ) : cameraComponentNames.length > 0 ? (
@@ -40,7 +40,7 @@ export const ResourceSelection: React.FC = () => {
               setSelectedCamera(e.target.value)
               localStorage.setItem('selectedCamera', e.target.value)
             }}
-            className="video-store-selector-select"
+            className="field"
           >
             <option value="">Select a camera resource</option>
             {cameraComponentNames.map((name) => (
@@ -50,7 +50,7 @@ export const ResourceSelection: React.FC = () => {
             ))}
           </select>
         ) : (
-          <div className="video-store-selector-message info">
+          <div className="flex items-center h-[38px] text-sm text-fg-subtle">
             No camera resources found
           </div>
         )}

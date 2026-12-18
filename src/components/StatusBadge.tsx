@@ -2,11 +2,11 @@ import { Pass } from '../lib/types'
 import { getPassStatusLabel } from '../lib/passUtils'
 
 const STATUS_CLASSNAMES: Record<string, string> = {
-  Success: 'bg-green-100 text-green-800',
-  Failed: 'bg-red-100 text-red-800',
-  Cancelled: 'bg-orange-100 text-orange-800',
-  Incomplete: 'bg-amber-100 text-amber-800',
-  'In Progress': 'bg-blue-100 text-blue-800',
+  Success: 'text-success bg-success/10 border-success/25',
+  Failed: 'text-danger bg-danger/10 border-danger/25',
+  Cancelled: 'text-warning bg-warning/10 border-warning/25',
+  Incomplete: 'text-warning bg-warning/10 border-warning/25',
+  'In Progress': 'text-info bg-info/10 border-info/25',
 }
 
 export const StatusBadge = (props: { pass: Pass; isIncomplete: boolean }) => {
@@ -14,8 +14,9 @@ export const StatusBadge = (props: { pass: Pass; isIncomplete: boolean }) => {
   const className = STATUS_CLASSNAMES[label] ?? STATUS_CLASSNAMES.Success
   return (
     <span
-      className={`moveleft inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-medium status-badge-width ${className}`}
+      className={`inline-flex items-center gap-1.5 w-[104px] px-2 py-1 border rounded-xs text-xs font-medium whitespace-nowrap ${className}`}
     >
+      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       {label}
     </span>
   )

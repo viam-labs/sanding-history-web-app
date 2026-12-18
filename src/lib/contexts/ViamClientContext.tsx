@@ -230,9 +230,9 @@ export function ViamClientProvider({ children }: { children: ReactNode }) {
   // Display errors if any occurred during initialization.
   if (initializationErrors.length > 0) {
     return (
-      <div style={{ padding: '20px' }}>
+      <div className="p-5">
         <h2>Errors encountered during initialization</h2>
-        <ul style={{ color: '#dc2626' }}>
+        <ul className="text-danger">
           {initializationErrors.map((error, index) => (
             <li key={index}>{error}</li>
           ))}

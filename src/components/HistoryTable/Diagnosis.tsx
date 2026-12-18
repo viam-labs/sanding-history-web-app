@@ -161,26 +161,25 @@ export const Diagnosis: React.FC = () => {
   }
 
   return (
-    <div className="m-4 mx-3 mb-6">
-      <div className="step-card min-w-[50%] bg-transparent">
-        <div className="step-name text-left">
+    <div>
+      <div className="flex flex-col gap-1.5 min-w-[50%] p-4 border border-line">
+        <div className="text-sm font-medium text-fg mb-2">
           {!pass.success ? 'Diagnosis' : 'Notes'}
         </div>
 
         {fetchingNotes ? (
           <div className="flex items-center justify-center min-h-[80px]">
-            <span className="inline-block w-5 h-5 border-2 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></span>
-            <span className="ml-2.5 text-gray-500 text-sm">Loading...</span>
+            <span className="inline-block w-5 h-5 border-2 border-accent/20 border-t-accent rounded-full animate-spin"></span>
+            <span className="ml-2.5 text-fg-muted text-sm">Loading...</span>
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            {/* Diagnosis dropdowns - only for failed passes, displayed in a row */}
             {!pass.success && (
               <div className="flex gap-4">
                 <div className="flex-1">
                   <label
                     htmlFor={`symptom-${passId}`}
-                    className="block text-[13px] font-medium text-gray-700 mb-1.5"
+                    className="eyebrow block mb-2"
                   >
                     Symptom
                   </label>
@@ -190,7 +189,7 @@ export const Diagnosis: React.FC = () => {
                     onChange={(e) =>
                       handleDiagnosisChange('symptom', e.target.value)
                     }
-                    className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-md bg-white cursor-pointer outline-none"
+                    className="field cursor-pointer"
                   >
                     <option value="">Select symptom...</option>
                     {SYMPTOM_OPTIONS.map((option: string) => (
@@ -204,7 +203,7 @@ export const Diagnosis: React.FC = () => {
                 <div className="flex-1">
                   <label
                     htmlFor={`cause-${passId}`}
-                    className="block text-[13px] font-medium text-gray-700 mb-1.5"
+                    className="eyebrow block mb-2"
                   >
                     Cause
                   </label>
@@ -214,7 +213,7 @@ export const Diagnosis: React.FC = () => {
                     onChange={(e) =>
                       handleDiagnosisChange('cause', e.target.value)
                     }
-                    className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-md bg-white cursor-pointer outline-none"
+                    className="field cursor-pointer"
                   >
                     <option value="">Select cause...</option>
                     {CAUSE_OPTIONS.map((option: string) => (
@@ -227,12 +226,11 @@ export const Diagnosis: React.FC = () => {
               </div>
             )}
 
-            {/* JIRA Ticket URL - only for failed passes when cause is selected */}
             {!pass.success && diagnosisInput.cause && (
               <div>
                 <label
                   htmlFor={`jira-${passId}`}
-                  className="block text-[13px] font-medium text-gray-700 mb-1.5"
+                  className="eyebrow block mb-2"
                 >
                   JIRA Ticket (e.g. https://viam.atlassian.net/browse/RSDK-1234)
                 </label>
@@ -245,14 +243,14 @@ export const Diagnosis: React.FC = () => {
                       handleDiagnosisChange('jiraTicketUrl', e.target.value)
                     }
                     placeholder="https://viam.atlassian.net/browse/RSDK-..."
-                    className="flex-1 px-3 py-2.5 text-sm border border-gray-300 rounded-md bg-white outline-none"
+                    className="field flex-1"
                   />
                   {diagnosisInput.jiraTicketUrl && !jiraValidationError && (
                     <a
                       href={diagnosisInput.jiraTicketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2.5 text-sm text-blue-500 no-underline border border-gray-300 rounded-md bg-white flex items-center"
+                      className="px-3 py-2 text-sm no-underline rounded-xs flex items-center transition-colors border border-line bg-panel text-fg hover:border-accent hover:text-accent"
                       title="Open JIRA ticket"
                     >
                       🔗
@@ -260,20 +258,18 @@ export const Diagnosis: React.FC = () => {
                   )}
                 </div>
                 {jiraValidationError && (
-                  <div className="text-xs text-red-600 mt-1">
+                  <div className="text-xs text-danger mt-1">
                     {jiraValidationError}
                   </div>
                 )}
               </div>
             )}
 
-            {/* Notes textarea - always shown */}
             <div>
-              {/* Only show label when there are diagnosis fields above */}
               {!pass.success && (
                 <label
                   htmlFor={`pass-notes-${passId}`}
-                  className="block text-[13px] font-medium text-gray-700 mb-1.5"
+                  className="eyebrow block mb-2"
                 >
                   Notes
                 </label>
@@ -283,12 +279,11 @@ export const Diagnosis: React.FC = () => {
                 value={noteInput || ''}
                 onChange={(e) => handleNoteChange(e.target.value)}
                 placeholder="Add a note for this pass..."
-                className="w-full min-h-[72px] px-3 py-2.5 text-sm border border-gray-300 rounded-md resize-y font-inherit bg-white box-border outline-none leading-normal"
+                className="field min-h-[72px] resize-y leading-normal"
                 aria-label={`Notes for pass ${passId}`}
               />
             </div>
 
-            {/* Save button - full width at bottom */}
             <div className="flex justify-end">
               {(() => {
                 const noteText = noteInput || ''
@@ -315,17 +310,17 @@ export const Diagnosis: React.FC = () => {
                     type="button"
                     onClick={() => savePassMetadata(passId, !pass.success)}
                     disabled={isDisabled}
-                    className={`px-2 py-1.5 text-xs text-white border-none rounded transition-colors duration-200 flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 text-xs font-medium border rounded-xs transition-colors duration-200 flex items-center gap-1.5 ${
                       metadataSuccess
-                        ? 'bg-emerald-500 cursor-not-allowed'
+                        ? 'border-success/30 bg-success/10 text-success cursor-not-allowed'
                         : isDisabled
-                          ? 'bg-gray-400 cursor-not-allowed'
-                          : 'bg-blue-500 hover:bg-blue-600 cursor-pointer'
+                          ? 'border-line bg-panel text-fg-subtle cursor-not-allowed'
+                          : 'border-accent bg-accent text-on-accent hover:bg-accent-hover cursor-pointer'
                     }`}
                   >
                     {savingMetadata ? (
                       <>
-                        <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
                         Saving...
                       </>
                     ) : metadataSuccess ? (

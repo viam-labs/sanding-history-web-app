@@ -46,13 +46,17 @@ export const StepsVizSnapshotCard = () => {
   }
 
   return (
-    <div className="step-card">
-      <div className="step-name">View Snapshot</div>
-      <p>Load and display a 3D scene from a snapshot file.</p>
+    <div className="flex flex-col gap-1.5 min-w-[250px] max-w-[400px] p-4 bg-panel border border-line">
+      <div className="text-sm font-medium text-fg text-center mb-2">
+        View Snapshot
+      </div>
+      <p className="text-sm text-fg-muted">
+        Load and display a 3D scene from a snapshot file.
+      </p>
       <RenderIf condition={isFetchingSnapshots}>
         <div className="flex flex-col items-center justify-center py-2">
           <Spinner size="24px" />
-          <p className="text-gray-500 text-sm">Loading snapshots...</p>
+          <p className="text-fg-muted text-sm">Loading snapshots...</p>
         </div>
       </RenderIf>
       <RenderIf condition={loadingSnapshot}>
@@ -60,7 +64,7 @@ export const StepsVizSnapshotCard = () => {
       </RenderIf>
       <RenderIf condition={!loadingSnapshot}>
         <RenderIf condition={trajectorySnapshots.length > 0}>
-          <p className="text-sm font-medium text-gray-700 mt-1">Trajectories</p>
+          <p className="eyebrow mt-2">Trajectories</p>
           <SnapshotLinkList
             files={trajectorySnapshots}
             prefix={SNAPSHOT_FILE_NAME_PREFIX}
@@ -68,9 +72,7 @@ export const StepsVizSnapshotCard = () => {
           />
         </RenderIf>
         <RenderIf condition={densitySnapshots.length > 0}>
-          <p className="text-sm font-medium text-gray-700 mt-1">
-            Density Heatmaps
-          </p>
+          <p className="eyebrow mt-2">Density Heatmaps</p>
           <SnapshotLinkList
             files={densitySnapshots}
             prefix={DENSITY_SNAPSHOT_FILE_NAME_PREFIX}

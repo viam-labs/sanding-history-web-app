@@ -30,18 +30,20 @@ export const VideoColumn: React.FC<VideoColumnProps> = ({
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="text-[10px] text-gray-500 font-medium">{label}</div>
+      <div className="eyebrow text-[10px]">{label}</div>
       {hasVideos ? (
         videos.map((video) => (
-          <VideoActionButtons
-            key={video.fileName}
-            video={video}
-          />
+          <VideoActionButtons key={video.fileName} video={video} />
         ))
       ) : canGenerate ? (
-        <VideoGenerateButton isPolling={polling} onGenerate={() => handleGenerateVideo(videoType)} />
+        <VideoGenerateButton
+          isPolling={polling}
+          onGenerate={() => handleGenerateVideo(videoType)}
+        />
       ) : (
-        <div className="text-[10px] text-gray-400 italic py-2">No {label.toLowerCase()}</div>
+        <div className="text-[10px] text-fg-subtle italic py-2">
+          No {label.toLowerCase()}
+        </div>
       )}
     </div>
   )

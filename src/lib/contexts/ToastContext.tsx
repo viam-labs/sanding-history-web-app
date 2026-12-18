@@ -51,12 +51,12 @@ const ToastMessage = ({
   removeMessage,
 }: ToastMessage & { removeMessage: () => void }) => {
   const baseClasses =
-    'fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999] px-4 py-3 rounded shadow-lg flex items-center font-medium text-sm mb-2 min-w-[220px] max-w-xs w-auto'
+    'fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999] px-4 py-3 rounded-xs border border-line border-l-2 bg-panel text-fg flex items-center text-sm mb-2 min-w-[220px] max-w-xs w-auto'
   const typeClasses: Record<typeof type, string> = {
-    success: 'bg-green-100 text-green-800 border border-green-300',
-    error: 'bg-red-100 text-red-800 border border-red-300',
-    warning: 'bg-yellow-100 text-yellow-800 border border-yellow-300',
-    info: 'bg-blue-100 text-blue-800 border border-blue-300',
+    success: 'border-l-success',
+    error: 'border-l-danger',
+    warning: 'border-l-warning',
+    info: 'border-l-info',
   }
 
   return (
@@ -64,7 +64,7 @@ const ToastMessage = ({
       <span className="flex-1">{message}</span>
       <button
         onClick={removeMessage}
-        className="ml-2 text-xl leading-none bg-transparent border-0 text-gray-500 hover:text-black"
+        className="ml-2 text-xl leading-none bg-transparent border-0 text-fg-muted hover:text-fg cursor-pointer"
         aria-label="Close"
         type="button"
       >
