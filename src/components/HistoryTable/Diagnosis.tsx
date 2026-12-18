@@ -5,6 +5,7 @@ import { usePass } from '../../lib/contexts/PassContext'
 import { useViamClients } from '../../lib/contexts/ViamClientContext'
 import { getPassMetadataManager } from '../../lib/passMetadataManager'
 import { useSinglePass } from '../../lib/contexts/SinglePassContext.tsx'
+import Spinner from '../Spinner'
 
 export const Diagnosis: React.FC = () => {
   const { fetchingNotes } = usePass()
@@ -169,7 +170,7 @@ export const Diagnosis: React.FC = () => {
 
         {fetchingNotes ? (
           <div className="flex items-center justify-center min-h-[80px]">
-            <span className="inline-block w-5 h-5 border-2 border-accent/20 border-t-accent rounded-full animate-spin"></span>
+            <Spinner size="20px" />
             <span className="ml-2.5 text-fg-muted text-sm">Loading...</span>
           </div>
         ) : (
@@ -250,7 +251,7 @@ export const Diagnosis: React.FC = () => {
                       href={diagnosisInput.jiraTicketUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2 text-sm no-underline rounded-xs flex items-center transition-colors border border-line bg-panel text-fg hover:border-accent hover:text-accent"
+                      className="btn-secondary px-3 py-2 text-sm no-underline flex items-center"
                       title="Open JIRA ticket"
                     >
                       🔗
@@ -310,17 +311,15 @@ export const Diagnosis: React.FC = () => {
                     type="button"
                     onClick={() => savePassMetadata(passId, !pass.success)}
                     disabled={isDisabled}
-                    className={`px-3 py-1.5 text-xs font-medium border rounded-xs transition-colors duration-200 flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 ${
                       metadataSuccess
-                        ? 'border-success/30 bg-success/10 text-success cursor-not-allowed'
-                        : isDisabled
-                          ? 'border-line bg-panel text-fg-subtle cursor-not-allowed'
-                          : 'border-accent bg-accent text-on-accent hover:bg-accent-hover cursor-pointer'
+                        ? 'border rounded-xs border-success/30 bg-success/10 text-success cursor-not-allowed'
+                        : 'btn-primary'
                     }`}
                   >
                     {savingMetadata ? (
                       <>
-                        <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                        <Spinner size="12px" tone="current" />
                         Saving...
                       </>
                     ) : metadataSuccess ? (

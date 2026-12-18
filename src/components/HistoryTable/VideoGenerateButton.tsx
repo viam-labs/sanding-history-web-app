@@ -15,11 +15,7 @@ export const VideoGenerateButton: React.FC<VideoGenerateButtonProps> = ({
     <>
       <button
         type="button"
-        className={`px-2 py-1.5 text-xs border rounded-xs transition-colors duration-200 flex items-center justify-center gap-1.5 ${
-          isPolling || disabled
-            ? 'border-line bg-panel text-fg-subtle cursor-not-allowed'
-            : 'border border-line bg-panel text-fg hover:border-accent hover:text-accent cursor-pointer'
-        }`}
+        className="btn-secondary px-2 py-1.5 text-xs flex items-center justify-center gap-1.5"
         onClick={onGenerate}
         disabled={isPolling || disabled}
       >

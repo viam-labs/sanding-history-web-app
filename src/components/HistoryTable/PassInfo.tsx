@@ -12,6 +12,8 @@ import { useViamClients } from '../../lib/contexts/ViamClientContext'
 import { usePagination } from '../../lib/contexts/PaginationContext'
 import { useSinglePass } from '../../lib/contexts/SinglePassContext.tsx'
 import { SandingSpeed } from './SandingSpeed'
+import { LabeledValue } from './LabeledValue'
+import Spinner from '../Spinner'
 
 export interface PassInfoProps {
   configMetadata: Map<string, RobotConfigMetadata>
@@ -112,23 +114,15 @@ export const PassInfo: React.FC<PassInfoProps> = ({
         </div>
         <div className="flex flex-wrap items-end gap-2">
           {passMode !== undefined && (
-            <div className="flex flex-col gap-1.5">
-              <span className="eyebrow">Mode</span>
-              <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                {passMode}
-              </span>
-            </div>
+            <LabeledValue label="Mode">{passMode}</LabeledValue>
           )}
 
           {sandingDistanceMm !== undefined && (
-            <div className="flex flex-col gap-1.5">
-              <span className="eyebrow">Sanding Distance</span>
-              <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                {sandingDistanceMm >= 1000
-                  ? `${(sandingDistanceMm / 1000).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} m`
-                  : `${sandingDistanceMm.toFixed(1)} mm`}
-              </span>
-            </div>
+            <LabeledValue label="Sanding Distance">
+              {sandingDistanceMm >= 1000
+                ? `${(sandingDistanceMm / 1000).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 2 })} m`
+                : `${sandingDistanceMm.toFixed(1)} mm`}
+            </LabeledValue>
           )}
 
           <SandingSpeed
@@ -147,30 +141,19 @@ export const PassInfo: React.FC<PassInfoProps> = ({
         buildInfo?.date_compiled ? (
           <div className="flex flex-wrap items-end gap-2">
             {buildInfo?.version && (
-              <div className="flex flex-col gap-1.5">
-                <span className="eyebrow">Version</span>
-                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                  {buildInfo?.version}
-                </span>
-              </div>
+              <LabeledValue label="Version">{buildInfo?.version}</LabeledValue>
             )}
 
             {buildInfo?.git_revision && (
-              <div className="flex flex-col gap-1.5">
-                <span className="eyebrow">Git revision</span>
-                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                  {buildInfo?.git_revision}
-                </span>
-              </div>
+              <LabeledValue label="Git revision">
+                {buildInfo?.git_revision}
+              </LabeledValue>
             )}
 
             {buildInfo?.date_compiled && (
-              <div className="flex flex-col gap-1.5">
-                <span className="eyebrow">Date compiled</span>
-                <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                  {buildInfo?.date_compiled}
-                </span>
-              </div>
+              <LabeledValue label="Date compiled">
+                {buildInfo?.date_compiled}
+              </LabeledValue>
             )}
           </div>
         ) : (
@@ -194,7 +177,7 @@ export const PassInfo: React.FC<PassInfoProps> = ({
 
           {loadingConfigMetadata ? (
             <div className="flex items-center gap-2 mb-3 text-fg-muted text-sm">
-              <div className="w-4 h-4 border-2 border-accent/20 border-t-accent rounded-full animate-spin" />
+              <Spinner size="16px" />
               Loading config info...
             </div>
           ) : configMetadata.has(pass.pass_id) ? (
@@ -203,25 +186,18 @@ export const PassInfo: React.FC<PassInfoProps> = ({
                 const metadata = configMetadata.get(pass.pass_id)!
                 return (
                   <>
-                    <div className="flex flex-col gap-1.5">
-                      <span className="eyebrow">Timestamp</span>
-                      <span className="inline-block px-2 py-1 border border-line rounded-xs font-mono tabular-nums text-xs text-fg break-all">
-                        {metadata.configTimestamp.toLocaleString()}
-                      </span>
-                    </div>
+                    <LabeledValue label="Timestamp">
+                      {metadata.configTimestamp.toLocaleString()}
+                    </LabeledValue>
                     <div className="flex flex-col gap-1.5">
                       <button
                         onClick={() => handleDownloadConfig(pass)}
                         disabled={downloadingConfig}
-                        className={`px-3 py-1.5 text-xs rounded-xs transition-colors duration-200 flex items-center gap-1.5 ${
-                          downloadingConfig
-                            ? 'border border-line bg-panel text-fg-subtle cursor-not-allowed'
-                            : 'border border-line bg-panel text-fg hover:border-accent hover:text-accent cursor-pointer'
-                        }`}
+                        className="btn-secondary px-3 py-1.5 text-xs flex items-center gap-1.5"
                       >
                         {downloadingConfig ? (
                           <>
-                            <div className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                            <Spinner size="12px" tone="current" />
                             Downloading...
                           </>
                         ) : (

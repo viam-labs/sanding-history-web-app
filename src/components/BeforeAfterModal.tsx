@@ -1,6 +1,7 @@
 import React from 'react'
 import { BinaryDataFile } from '../lib/BinaryDataFile'
 import ImageDisplay from './ImageDisplay'
+import { ModalCloseButton, ModalOverlay } from './Modal'
 
 interface BeforeAfterModalProps {
   beforeImage: BinaryDataFile | null
@@ -13,18 +14,9 @@ const BeforeAfterModal: React.FC<BeforeAfterModalProps> = ({
   afterImage,
   onClose,
 }) => {
-  const handleEscapeKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      onClose()
-    }
-  }
-
   React.useEffect(() => {
-    document.addEventListener('keydown', handleEscapeKey)
     document.body.style.overflow = 'hidden'
-
     return () => {
-      document.removeEventListener('keydown', handleEscapeKey)
       document.body.style.overflow = 'unset'
     }
   }, [])
@@ -34,25 +26,13 @@ const BeforeAfterModal: React.FC<BeforeAfterModalProps> = ({
   }
 
   return (
-    <div
-      data-testid="before-after-overlay"
-      className="fixed inset-0 z-1000 flex items-center justify-center bg-black/70 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="flex w-[95%] max-w-[1200px] max-h-[90vh] flex-col overflow-hidden rounded-xs border border-line bg-panel"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <ModalOverlay onClose={onClose}>
+      <div className="flex w-[95%] max-w-[1200px] max-h-[90vh] flex-col overflow-hidden rounded-xs border border-line bg-panel">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h3 className="m-0 text-lg font-medium text-fg">
             Before & After Comparison
           </h3>
-          <button
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs text-2xl leading-none text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg"
-            onClick={onClose}
-          >
-            ×
-          </button>
+          <ModalCloseButton onClick={onClose} />
         </div>
 
         <div className="flex-1 overflow-y-auto p-5">
@@ -103,7 +83,7 @@ const BeforeAfterModal: React.FC<BeforeAfterModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </ModalOverlay>
   )
 }
 

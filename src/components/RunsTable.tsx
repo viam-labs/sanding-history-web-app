@@ -67,42 +67,31 @@ const RunsTable: React.FC<RunsTableProps> = ({ runData }) => {
       </div>
 
       <div className="mt-5 overflow-x-auto border border-line">
-        <table className="w-full border-collapse text-sm">
+        <table className="data-table w-full border-collapse text-sm">
           <thead>
-            <tr className="bg-panel">
-              <th className="p-3 text-left border-b border-line eyebrow font-medium">
-                Step Name
-              </th>
-              <th className="p-3 text-left border-b border-line eyebrow font-medium">
-                Start Time
-              </th>
-              <th className="p-3 text-left border-b border-line eyebrow font-medium">
-                End Time
-              </th>
-              <th className="p-3 text-left border-b border-line eyebrow font-medium">
-                Duration
-              </th>
+            <tr>
+              <th>Step Name</th>
+              <th>Start Time</th>
+              <th>End Time</th>
+              <th>Duration</th>
             </tr>
           </thead>
           <tbody>
             {tableData.map((row) => (
-              <tr
-                key={row.id}
-                className="border-b border-line-subtle hover:bg-panel-hover"
-              >
-                <td className="p-2.5">{row.name}</td>
-                <td className="p-2.5 font-mono tabular-nums text-fg-muted">
+              <tr key={row.id} className="hover:bg-panel-hover">
+                <td>{row.name}</td>
+                <td className="font-mono tabular-nums text-fg-muted">
                   {row.start}
                 </td>
-                <td className="p-2.5 font-mono tabular-nums text-fg-muted">
+                <td className="font-mono tabular-nums text-fg-muted">
                   {row.end}
                 </td>
-                <td className="p-2.5 font-mono tabular-nums">{row.duration}</td>
+                <td className="font-mono tabular-nums">{row.duration}</td>
               </tr>
             ))}
             {tableData.length === 0 && (
               <tr>
-                <td colSpan={4} className="p-5 text-center text-fg-subtle">
+                <td colSpan={4} className="text-center text-fg-subtle">
                   No data available
                 </td>
               </tr>
