@@ -122,21 +122,59 @@
   }
 }
 
+@utility btn-secondary {
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  background-color: var(--color-panel);
+  color: var(--color-fg);
+  cursor: pointer;
+  transition:
+    color 150ms,
+    border-color 150ms;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  &:disabled {
+    color: var(--color-fg-subtle);
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  border: 1px solid var(--color-accent);
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  cursor: pointer;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
 @layer components {
-  .history-table th {
+  .data-table th {
+    @apply eyebrow;
     padding: 0.75rem 1rem;
     text-align: left;
     white-space: nowrap;
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-fg-muted);
     background-color: var(--color-panel);
     border-bottom: 1px solid var(--color-line);
   }
 
-  .history-table td {
+  .data-table td {
     padding: 0.75rem 1rem;
     vertical-align: middle;
     color: var(--color-fg);

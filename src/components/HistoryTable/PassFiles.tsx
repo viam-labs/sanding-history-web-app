@@ -226,7 +226,7 @@ export const PassFiles: React.FC = () => {
                       e.stopPropagation()
                       handleDownload(file.binaryData)
                     }}
-                    className="ml-3 w-20 py-1 text-center rounded-xs no-underline text-xs whitespace-nowrap shrink-0 cursor-pointer inline-block transition-colors border border-line bg-panel text-fg hover:border-accent hover:text-accent"
+                    className="btn-secondary ml-3 w-20 py-1 text-center no-underline text-xs whitespace-nowrap shrink-0 inline-block"
                   >
                     Download
                   </a>

@@ -4,6 +4,7 @@ import * as VIAM from '@viamrobotics/sdk'
 import { useViamClients } from '../lib/contexts/ViamClientContext'
 import type { VideoStoreClient } from '../lib/contexts/VideoStoreContext'
 import { isVideoStoreResource } from '../lib/videoStoreUtils'
+import Spinner from './Spinner'
 
 const STORAGE_KEY = 'selectedVideoStore'
 
@@ -170,7 +171,7 @@ const VideoStoreSelector: React.FC<VideoStoreSelectorProps> = ({
 
         {isLoading && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-end pr-3">
-            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-accent"></div>
+            <Spinner size="16px" />
           </div>
         )}
       </div>

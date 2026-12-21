@@ -3,6 +3,8 @@ import React, { useRef, useState, useEffect } from 'react'
 import { useViamClients } from '../lib/contexts/ViamClientContext'
 import VideoShareButtons from './VideoShareButtons'
 import { BinaryDataFile } from '../lib/BinaryDataFile'
+import { ModalCloseButton, ModalOverlay } from './Modal'
+import Spinner from './Spinner'
 
 interface VideoModalProps {
   selectedVideo: BinaryDataFile | null
@@ -33,23 +35,6 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
     setModalVideoUrl(null)
     onClose()
   }
-
-  // Handle escape key to close modal
-  useEffect(() => {
-    const handleEscapeKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeVideoModal()
-      }
-    }
-
-    if (selectedVideo) {
-      document.addEventListener('keydown', handleEscapeKey)
-    }
-
-    return () => {
-      document.removeEventListener('keydown', handleEscapeKey)
-    }
-  }, [selectedVideo])
 
   // Fetch video when selectedVideo changes
   useEffect(() => {
@@ -82,28 +67,19 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
   }
 
   return (
-    <div
-      className="fixed inset-0 z-1000 flex items-center justify-center bg-black/70 backdrop-blur-sm"
-      onClick={closeVideoModal}
-    >
-      <div
-        className="w-[90%] max-w-[600px] max-h-[90vh] overflow-hidden rounded-xs border border-line bg-panel"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <ModalOverlay onClose={closeVideoModal}>
+      <div className="w-[90%] max-w-[600px] max-h-[90vh] overflow-hidden rounded-xs border border-line bg-panel">
         <div className="flex items-center justify-end border-b border-line px-5 py-4">
-          <button
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xs text-2xl leading-none text-fg-muted transition-colors hover:bg-panel-hover hover:text-fg"
-            onClick={closeVideoModal}
-          >
-            ×
-          </button>
+          <ModalCloseButton onClick={closeVideoModal} />
         </div>
 
         <div className="p-5">
           <div className="relative mb-5 flex h-[300px] flex-col items-center justify-center overflow-hidden rounded-sm bg-black text-fg-muted">
             {loadingModalVideo ? (
               <>
-                <div className="mb-2.5 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
+                <div className="mb-2.5">
+                  <Spinner size="32px" />
+                </div>
                 <p>Loading video...</p>
               </>
             ) : modalVideoUrl ? (
@@ -120,7 +96,9 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
               />
             ) : (
               <>
-                <div className="mb-2.5 h-8 w-8 animate-spin rounded-full border-2 border-line border-t-accent" />
+                <div className="mb-2.5">
+                  <Spinner size="32px" />
+                </div>
                 <p>Loading video...</p>
               </>
             )}
@@ -158,7 +136,7 @@ const VideoModal: React.FC<VideoModalProps> = ({ selectedVideo, onClose }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalOverlay>
   )
 }
 

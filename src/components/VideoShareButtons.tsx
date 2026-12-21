@@ -52,14 +52,14 @@ const VideoShareButtons: React.FC<VideoShareButtonsProps> = ({
 
       <button
         title="Share a link to the video's detail page"
-        className="cursor-pointer rounded-xs px-2 py-1.5 text-xs font-medium transition-colors w-[90px] bg-accent text-on-accent hover:bg-accent-hover"
+        className="btn-primary px-2 py-1.5 text-xs font-medium w-[90px]"
         onClick={handleShare}
       >
         {videoShared ? 'Link copied!' : 'Share link'}
       </button>
       <button
         title="Share link to the video's detail page from the current location within the video"
-        className="cursor-pointer rounded-xs px-2 py-1.5 text-xs font-medium transition-colors w-[190px] border border-line bg-panel text-fg hover:border-fg-subtle"
+        className="btn-secondary px-2 py-1.5 text-xs font-medium w-[190px]"
         onClick={handleShareFromCurrentLocation}
       >
         {videoSharedFromCurrentLocation

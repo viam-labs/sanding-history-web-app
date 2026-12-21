@@ -34,14 +34,17 @@ const COPY_ICON_PATH =
 const CHECK_ICON_PATH =
   'M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z'
 
+const NEUTRAL_ID_COLOR =
+  'bg-panel text-fg-muted hover:text-fg hover:bg-panel-hover'
+
 const CopyIdButton = ({
   value,
   label,
-  className,
+  color,
 }: {
   value: string
   label: string
-  className: string
+  color?: PieceColor
 }) => {
   const [copied, setCopied] = useState(false)
   return (
@@ -52,7 +55,7 @@ const CopyIdButton = ({
         setCopied(true)
         setTimeout(() => setCopied(false), 1500)
       }}
-      className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-xs font-mono text-[11px] tabular-nums transition-colors duration-150 ${copied ? 'bg-success/10 text-success' : className}`}
+      className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-xs font-mono text-[11px] tabular-nums transition-colors duration-150 ${copied ? 'bg-success/10 text-success' : color ? `${color.bg} ${color.hoverBg} ${color.text}` : NEUTRAL_ID_COLOR}`}
       title={`Copy ${label}: ${value}`}
     >
       <span>{value.substring(0, 8)}</span>
@@ -117,11 +120,7 @@ export const CollapsedRow = ({
       <td className="text-xs">
         {pass.pass_id ? (
           <div className="flex items-center gap-1">
-            <CopyIdButton
-              value={pass.pass_id}
-              label="pass ID"
-              className="bg-panel text-fg-muted hover:text-fg hover:bg-panel-hover"
-            />
+            <CopyIdButton value={pass.pass_id} label="pass ID" />
             {(() => {
               const hasNotes =
                 passNotesData.length > 0 && passNotesData[0].note_text.trim()
@@ -188,11 +187,7 @@ export const CollapsedRow = ({
               <CopyIdButton
                 value={pass.piece_id}
                 label="piece ID"
-                className={
-                  pieceColor
-                    ? `${pieceColor.bg} ${pieceColor.hoverBg} ${pieceColor.text}`
-                    : 'bg-panel text-fg-muted hover:text-fg hover:bg-panel-hover'
-                }
+                color={pieceColor}
               />
             )}
           </div>

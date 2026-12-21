@@ -1,5 +1,7 @@
 import { usePagination } from '../../lib/contexts/PaginationContext'
 
+const PAGE_BUTTON = 'min-w-9 h-9 px-3 font-mono text-xs'
+
 export const Pagination: React.FC = () => {
   const { currentPage, totalPages, changePage, currentPassSummaries } =
     usePagination()
@@ -10,14 +12,14 @@ export const Pagination: React.FC = () => {
     <div className="flex justify-center px-4 pt-8 pb-12">
       <div className="flex flex-wrap justify-center gap-1">
         <button
-          className="min-w-9 h-9 px-3 border border-line bg-panel font-mono text-xs text-fg-muted transition-colors duration-150 enabled:hover:text-fg enabled:hover:border-fg-subtle disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`${PAGE_BUTTON} btn-secondary`}
           disabled={currentPage === 1}
           onClick={() => changePage(1)}
         >
           &laquo; First
         </button>
         <button
-          className="min-w-9 h-9 px-3 border border-line bg-panel font-mono text-xs text-fg-muted transition-colors duration-150 enabled:hover:text-fg enabled:hover:border-fg-subtle disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`${PAGE_BUTTON} btn-secondary`}
           disabled={currentPage === 1}
           onClick={() => changePage(currentPage - 1)}
         >
@@ -38,11 +40,7 @@ export const Pagination: React.FC = () => {
             pages.push(
               <button
                 key={i}
-                className={
-                  currentPage === i
-                    ? 'min-w-9 h-9 px-3 border border-accent bg-accent font-mono text-xs text-on-accent'
-                    : 'min-w-9 h-9 px-3 border border-line bg-panel font-mono text-xs text-fg-muted transition-colors duration-150 enabled:hover:text-fg enabled:hover:border-fg-subtle disabled:opacity-40 disabled:cursor-not-allowed'
-                }
+                className={`${PAGE_BUTTON} ${currentPage === i ? 'btn-primary' : 'btn-secondary'}`}
                 aria-current={currentPage === i ? 'page' : undefined}
                 onClick={() => changePage(i)}
               >
@@ -54,14 +52,14 @@ export const Pagination: React.FC = () => {
         })()}
 
         <button
-          className="min-w-9 h-9 px-3 border border-line bg-panel font-mono text-xs text-fg-muted transition-colors duration-150 enabled:hover:text-fg enabled:hover:border-fg-subtle disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`${PAGE_BUTTON} btn-secondary`}
           disabled={currentPage === totalPages}
           onClick={() => changePage(currentPage + 1)}
         >
           Next &gt;
         </button>
         <button
-          className="min-w-9 h-9 px-3 border border-line bg-panel font-mono text-xs text-fg-muted transition-colors duration-150 enabled:hover:text-fg enabled:hover:border-fg-subtle disabled:opacity-40 disabled:cursor-not-allowed"
+          className={`${PAGE_BUTTON} btn-secondary`}
           disabled={currentPage === totalPages}
           onClick={() => changePage(totalPages)}
         >

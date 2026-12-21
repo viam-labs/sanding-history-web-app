@@ -112,9 +112,7 @@ describe('BeforeAfterModal', () => {
         onClose={onClose}
       />
     )
-    fireEvent.click(
-      container.querySelector('[data-testid="before-after-overlay"]')!
-    )
+    fireEvent.click(container.querySelector('[data-testid="modal-overlay"]')!)
     expect(onClose).toHaveBeenCalledOnce()
   })
 
